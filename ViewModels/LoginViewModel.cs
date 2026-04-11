@@ -9,6 +9,10 @@ namespace RecipeVault.ViewModels;
 /// Handles user authentication against the local SQLite database.
 /// Injected via DI — registered as Transient in MauiProgram.cs.
 /// </summary>
+// Validates username and password fields before attempting login
+// Authenticates user credentials against the local SQLite database
+// Navigates to the Recipes page upon successful authentication
+
 public partial class LoginViewModel : ObservableObject
 {
     private readonly DatabaseService _db;
