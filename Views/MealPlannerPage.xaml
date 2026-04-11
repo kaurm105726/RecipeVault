@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipeVault.Views.MealPlannerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipeVault.ViewModels"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:DataType="vm:MealPlannerViewModel"
+    Title="Meal Planner">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            EventName="Appearing"
+            Command="{Binding LoadPlannerCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*" Padding="12">
+
+        <Border Grid.Row="0" Padding="14" Margin="0,0,0,12"
+                StrokeShape="RoundRectangle 10"
+                Stroke="{StaticResource Primary}" StrokeThickness="1">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Plan a Meal" FontSize="17" FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" />
+                <Label Text="Recipe" FontSize="13" TextColor="Gray" />
+                <Picker ItemsSource="{Binding AllRecipes}"
+                        SelectedItem="{Binding SelectedRecipe}"
+                        ItemDisplayBinding="{Binding Title}"
+                        Title="Select a recipe" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Day" FontSize="13" TextColor="Gray" />
+                        <Picker ItemsSource="{Binding DayNames}"
+                                SelectedIndex="{Binding SelectedDayIndex}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Meal" FontSize="13" TextColor="Gray" />
+                        <Picker ItemsSource="{Binding MealSlots}"
+                                SelectedItem="{Binding SelectedMealSlot}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Button Grid.Column="0" Text="Add to Plan"
+                            Command="{Binding AddToPlannerCommand}"
+                            CornerRadius="8" />
+                    <Button Grid.Column="1" Text="Clear Week"
+                            Command="{Binding ClearWeekCommand}"
+                            BackgroundColor="Gray" WidthRequest="110"
+                            CornerRadius="8" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <ActivityIndicator Grid.Row="1"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            HorizontalOptions="Center" VerticalOptions="Center"
+            Color="{StaticResource Primary}" />
+
+        <CollectionView Grid.Row="1"
+            ItemsSource="{Binding WeekSlots}"
+            IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+            SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:PlannerSlot">
+                    <Border Margin="0,4" Padding="12"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{StaticResource Primary}" StrokeThickness="1">
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+
+                            <Label Grid.Row="0" Text="{Binding DayName}"
+                                   FontSize="16" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}" />
+
+                            <HorizontalStackLayout Grid.Row="1" Spacing="8">
+                                <Label Text="🍳 Breakfast:" FontSize="13" VerticalOptions="Center" />
+                                <Label Text="{Binding Breakfast.RecipeTitle, TargetNullValue='—'}"
+                                       FontSize="13" TextColor="{StaticResource Secondary}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Grid.Row="2" Spacing="8">
+                                <Label Text="🥗 Lunch:     " FontSize="13" VerticalOptions="Center" />
+                                <Label Text="{Binding Lunch.RecipeTitle, TargetNullValue='—'}"
+                                       FontSize="13" TextColor="{StaticResource Secondary}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Grid.Row="3" Spacing="8">
+                                <Label Text="🍽️ Dinner:    " FontSize="13" VerticalOptions="Center" />
+                                <Label Text="{Binding Dinner.RecipeTitle, TargetNullValue='—'}"
+                                       FontSize="13" TextColor="{StaticResource Secondary}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

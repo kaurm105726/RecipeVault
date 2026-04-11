@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:RecipeVault.Helpers"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="RecipeVault.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                Value converters registered as app-wide static resources.
+                Any page can reference them without re-declaring them locally.
+            -->
+            <helpers:BoolToTextConverter       x:Key="BoolToTextConverter" />
+            <helpers:InverseBoolConverter      x:Key="InverseBoolConverter" />
+            <helpers:FavouriteToColourConverter x:Key="FavouriteToColourConverter" />
+            <helpers:DifficultyToColourConverter x:Key="DifficultyToColourConverter" />
+            
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipeVault.Views.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipeVault.ViewModels"
+    x:DataType="vm:RegisterViewModel"
+    Title="Create Account"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="12">
+
+            <!-- Header -->
+            <Label
+                Text="🍽️"
+                FontSize="48"
+                HorizontalOptions="Center"
+                Margin="0,32,0,0" />
+
+            <Label
+                Text="Create Account"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Primary}"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Join RecipeVault today"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                Margin="0,0,0,16" />
+
+            <!-- Full Name -->
+            <Label Text="Full Name" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Enter your full name"
+                Text="{Binding FullName}"
+                ClearButtonVisibility="WhileEditing" />
+
+            <!-- Username -->
+            <Label Text="Username" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Choose a username"
+                Text="{Binding Username}"
+                ClearButtonVisibility="WhileEditing" />
+
+            <!-- Password -->
+            <Label Text="Password" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Choose a password (min 4 characters)"
+                Text="{Binding Password}"
+                IsPassword="True" />
+
+            <!-- Confirm Password -->
+            <Label Text="Confirm Password" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Confirm your password"
+                Text="{Binding ConfirmPassword}"
+                IsPassword="True" />
+
+            <!-- Error Message -->
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="Red"
+                FontSize="13"
+                IsVisible="{Binding HasError}"
+                HorizontalOptions="Center" />
+
+            <!-- Loading -->
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}"
+                HorizontalOptions="Center" />
+
+            <!-- Register Button -->
+            <Button
+                Text="Create Account"
+                Command="{Binding RegisterCommand}"
+                CornerRadius="25"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="50"
+                Margin="0,8,0,0" />
+
+            <!-- Back to Login -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label
+                    Text="Already have an account?"
+                    VerticalOptions="Center"
+                    TextColor="Gray" />
+                <Button
+                    Text="Login"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Primary}"
+                    FontAttributes="Bold"
+                    Padding="0" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

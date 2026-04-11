@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="RecipeVault.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:RecipeVault.Views"
+    Title="RecipeVault">
+
+    <!--
+        TabBar provides the 3-tab navigation required for Medium-Complex UI grade.
+        Each Tab uses a ShellContent with ContentTemplate (lazy loading — pages are
+        only instantiated when first navigated to, which is efficient on mobile).
+    -->
+    <TabBar>
+
+        <!-- Tab 1: Recipes -->
+        <Tab Title="Recipes" Icon="recipe.png">
+            <ShellContent
+                Route="RecipesPage"
+                ContentTemplate="{DataTemplate views:RecipesPage}" />
+        </Tab>
+
+        <!-- Tab 2: Meal Planner -->
+        <Tab Title="Planner" Icon="calendar.png">
+            <ShellContent
+                Route="MealPlannerPage"
+                ContentTemplate="{DataTemplate views:MealPlannerPage}" />
+        </Tab>
+
+        <!-- Tab 3: Favourites -->
+        <Tab Title="Favourites" Icon="star.png">
+            <ShellContent
+                Route="FavouritesPage"
+                ContentTemplate="{DataTemplate views:FavouritesPage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

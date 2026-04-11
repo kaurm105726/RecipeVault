@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipeVault.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipeVault.ViewModels"
+    x:DataType="vm:LoginViewModel"
+    Title="RecipeVault"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="16"
+            VerticalOptions="Center">
+
+            <!-- App Logo / Title -->
+            <Label
+                Text="🍽️"
+                FontSize="72"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="RecipeVault"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Primary}"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Your personal recipe manager"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                Margin="0,0,0,24" />
+
+            <!-- Username -->
+            <Label Text="Username" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Enter your username"
+                Text="{Binding Username}"
+                ClearButtonVisibility="WhileEditing"
+                ReturnType="Next" />
+
+            <!-- Password -->
+            <Label Text="Password" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Enter your password"
+                Text="{Binding Password}"
+                IsPassword="True"
+                ReturnType="Done"
+                ReturnCommand="{Binding LoginCommand}" />
+
+            <!-- Error Message -->
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="Red"
+                FontSize="13"
+                IsVisible="{Binding HasError}"
+                HorizontalOptions="Center" />
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}"
+                HorizontalOptions="Center" />
+
+            <!-- Login Button -->
+            <Button
+                Text="Login"
+                Command="{Binding LoginCommand}"
+                CornerRadius="25"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="50"
+                Margin="0,8,0,0" />
+
+            <!-- Register Link -->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="4">
+                <Label
+                    Text="Don't have an account?"
+                    VerticalOptions="Center"
+                    TextColor="Gray" />
+                <Button
+                    Text="Register"
+                    Command="{Binding GoToRegisterCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Primary}"
+                    FontAttributes="Bold"
+                    Padding="0" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

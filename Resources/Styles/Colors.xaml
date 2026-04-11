@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Brand colours -->
+    <Color x:Key="PrimaryColor">#E8650A</Color>        <!-- Warm orange – food/appetite -->
+    <Color x:Key="PrimaryDarkColor">#C0500A</Color>
+    <Color x:Key="PrimaryLightColor">#FFEDDE</Color>
+    <Color x:Key="SecondaryColor">#5C4033</Color>      <!-- Rich brown -->
+    <Color x:Key="AccentColor">#F4C430</Color>         <!-- Saffron yellow -->
+
+    <!-- Neutral / surface -->
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="OffWhite">#FAF7F4</Color>
+    <Color x:Key="LightGray">#F0EBE3</Color>
+    <Color x:Key="MidGray">#9E9E9E</Color>
+    <Color x:Key="DarkGray">#424242</Color>
+    <Color x:Key="Black">#1A1A1A</Color>
+
+    <!-- Semantic colours -->
+    <Color x:Key="SuccessColor">#4CAF50</Color>
+    <Color x:Key="WarningColor">#FF9800</Color>
+    <Color x:Key="DangerColor">#F44336</Color>
+
+    <!-- Light theme mapping (used by Styles.xaml) -->
+    <Color x:Key="Primary">#E8650A</Color>
+    <Color x:Key="PrimaryDark">#C0500A</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Secondary">#5C4033</Color>
+    <Color x:Key="SecondaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Tertiary">#F4C430</Color>
+
+    <Color x:Key="White2">#FFFFFF</Color>
+    <Color x:Key="Black2">#000000</Color>
+    <Color x:Key="Magenta">#D600AA</Color>
+    <Color x:Key="MidnightBlue">#190649</Color>
+    <Color x:Key="OffBlack">#1F1F1F</Color>
+    <Color x:Key="Gray100">#E1E1E1</Color>
+    <Color x:Key="Gray200">#C8C8C8</Color>
+    <Color x:Key="Gray300">#ACACAC</Color>
+    <Color x:Key="Gray400">#919191</Color>
+    <Color x:Key="Gray500">#6E6E6E</Color>
+    <Color x:Key="Gray600">#404040</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+</ResourceDictionary>

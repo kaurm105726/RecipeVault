@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipeVault.Views.FavouritesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipeVault.ViewModels"
+    xmlns:models="clr-namespace:RecipeVault.Models"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:DataType="vm:FavouritesViewModel"
+    Title="Favourites">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            EventName="Appearing"
+            Command="{Binding LoadFavouritesCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*" Padding="12">
+
+        <!-- Header label -->
+        <Label
+            Grid.Row="0"
+            Text="⭐ Your Favourite Recipes"
+            FontSize="20"
+            FontAttributes="Bold"
+            TextColor="{StaticResource Primary}"
+            Margin="0,0,0,12" />
+
+        <!-- Loading state -->
+        <ActivityIndicator
+            Grid.Row="1"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Color="{StaticResource Primary}" />
+
+        <!-- Empty state -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            IsVisible="{Binding IsEmpty}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Spacing="12">
+            <Label
+                Text="⭐"
+                FontSize="64"
+                HorizontalOptions="Center" />
+            <Label
+                Text="No favourites yet!"
+                FontSize="18"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+            <Label
+                Text="Tap the star on any recipe to save it here."
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- CollectionView for favourites -->
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Favourites}"
+            IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Recipe">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem
+                                    Text="Unfavourite"
+                                    BackgroundColor="Orange"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavouritesViewModel}}, Path=UnfavouriteCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border
+                            Margin="0,4"
+                            Padding="14"
+                            StrokeShape="RoundRectangle 10"
+                            Stroke="Gold"
+                            StrokeThickness="2">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavouritesViewModel}}, Path=OpenRecipeCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+
+                                <!-- Gold star icon -->
+                                <Label
+                                    Grid.RowSpan="2" Grid.Column="0"
+                                    Text="⭐"
+                                    FontSize="32"
+                                    VerticalOptions="Center" />
+
+                                <!-- Recipe title -->
+                                <Label
+                                    Grid.Row="0" Grid.Column="1"
+                                    Text="{Binding Title}"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource Primary}" />
+
+                                <!-- Category and cooking time -->
+                                <HorizontalStackLayout
+                                    Grid.Row="1" Grid.Column="1"
+                                    Spacing="8">
+                                    <Label
+                                        Text="{Binding Category}"
+                                        FontSize="13"
+                                        TextColor="{StaticResource Secondary}" />
+                                    <Label Text="·" TextColor="Gray" />
+                                    <Label
+                                        Text="{Binding CookingTimeLabel}"
+                                        FontSize="13"
+                                        TextColor="Gray" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

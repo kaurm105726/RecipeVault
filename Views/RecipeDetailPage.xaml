@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipeVault.Views.RecipeDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipeVault.ViewModels"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:DataType="vm:RecipeDetailViewModel"
+    Title="{Binding PageTitle}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            EventName="Appearing"
+            Command="{Binding LoadRecipeCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Loading indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                HorizontalOptions="Center" />
+
+            <!-- ── Title ──────────────────────────────────────────────────── -->
+            <Label Text="Recipe Title" FontAttributes="Bold" />
+            <!-- UI Control: Entry -->
+            <Entry
+                Placeholder="e.g. Spaghetti Bolognese"
+                Text="{Binding Title}"
+                ClearButtonVisibility="WhileEditing" />
+
+            <!-- ── Description ───────────────────────────────────────────── -->
+            <Label Text="Description" FontAttributes="Bold" />
+            <!-- UI Control: Editor -->
+            <Editor
+                Placeholder="A short description of the recipe…"
+                Text="{Binding Description}"
+                HeightRequest="80"
+                AutoSize="TextChanges" />
+
+            <!-- ── Category ──────────────────────────────────────────────── -->
+            <Label Text="Category" FontAttributes="Bold" />
+            <!-- UI Control: Picker -->
+            <Picker
+                ItemsSource="{Binding Categories}"
+                SelectedItem="{Binding SelectedCategory}" />
+
+            <!-- ── Cooking Time ───────────────────────────────────────────── -->
+            <Label Text="Cooking Time" FontAttributes="Bold" />
+            <!-- UI Control: Picker for cooking time -->
+            <Picker
+                ItemsSource="{Binding CookingTimeOptions}"
+                SelectedItem="{Binding CookingTimeMinutes}"
+                Title="Select cooking time (minutes)" />
+
+            <!-- ── Difficulty ─────────────────────────────────────────────── -->
+            <Label Text="Difficulty (1 = Very Easy, 5 = Expert)" FontAttributes="Bold" />
+            <!-- UI Control: Slider -->
+            <Slider
+                Minimum="1"
+                Maximum="5"
+                Value="{Binding Difficulty}"
+                MinimumTrackColor="{StaticResource Primary}"
+                MaximumTrackColor="LightGray" />
+            <Label Text="{Binding Difficulty, StringFormat='Difficulty: {0}'}"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}" />
+
+            <!-- ── Favourite Toggle ───────────────────────────────────────── -->
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Label Text="Mark as Favourite" VerticalOptions="Center" FontAttributes="Bold" />
+                <!-- UI Control: Switch -->
+                <Switch IsToggled="{Binding IsFavourite}" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="{StaticResource Primary}" Margin="0,4" />
+
+            <!-- ── Ingredients ────────────────────────────────────────────── -->
+            <Label Text="Ingredients" FontAttributes="Bold" FontSize="16" />
+            <Label Text="Enter each ingredient on a new line." FontSize="12" TextColor="Gray" />
+            <Editor
+                Placeholder="e.g.&#10;400g spaghetti&#10;500g beef mince&#10;1 onion, diced"
+                Text="{Binding Ingredients}"
+                HeightRequest="150"
+                AutoSize="TextChanges" />
+
+            <!-- ── Steps ──────────────────────────────────────────────────── -->
+            <Label Text="Instructions" FontAttributes="Bold" FontSize="16" />
+            <Label Text="Enter each step on a new line, prefixed with the step number." FontSize="12" TextColor="Gray" />
+            <Editor
+                Placeholder="e.g.&#10;1. Boil the pasta.&#10;2. Brown the mince."
+                Text="{Binding Steps}"
+                HeightRequest="200"
+                AutoSize="TextChanges" />
+
+            <BoxView HeightRequest="1" Color="{StaticResource Primary}" Margin="0,4" />
+
+            <!-- ── Action Buttons ─────────────────────────────────────────── -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Grid.Column="0"
+                    Text="Save Recipe"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    CornerRadius="10" />
+                <Button
+                    Grid.Column="1"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Gray"
+                    CornerRadius="10" />
+            </Grid>
+
+            <BoxView HeightRequest="20" Color="Transparent" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
