@@ -8,6 +8,8 @@
     Title="RecipeVault"
     Shell.NavBarIsVisible="False">
 
+<!-- LoginPage handles user authentication and navigation to registration -->
+
     <ScrollView>
         <VerticalStackLayout
             Padding="32"
