@@ -11,6 +11,9 @@ namespace RecipeVault.ViewModels;
 /// ViewModel for the Favourites tab.
 /// Shares the same DatabaseService singleton injected via DI.
 /// </summary>
+// Loads all recipes marked as favourite from the database
+// Removes a recipe from favourites on left swipe gesture
+
 public partial class FavouritesViewModel : ObservableObject
 {
     private readonly DatabaseService _db;
