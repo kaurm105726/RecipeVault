@@ -1,4 +1,3 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using RecipeVault.Models;
@@ -15,6 +14,12 @@ namespace RecipeVault.ViewModels;
 ///
 /// The DatabaseService is injected via the constructor (Dependency Injection).
 /// </summary>
+
+// Loads all recipes from the local SQLite database on page load
+// Filters recipes by search query entered in the search bar
+// Filters recipes by selected category from the Picker control
+// Deletes a recipe after user confirms the deletion dialogusing CommunityToolkit.Mvvm.ComponentModel;
+
 public partial class RecipesViewModel : ObservableObject
 {
     private readonly DatabaseService _db;

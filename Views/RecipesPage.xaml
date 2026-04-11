@@ -9,6 +9,7 @@
     x:DataType="vm:RecipesViewModel"
     Title="Recipes">
 
+    <!-- RecipesPage displays all saved recipes with search and filter options -->
     <!-- Page-level behaviours: reload list every time this tab is shown -->
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior

@@ -9,6 +9,10 @@ namespace RecipeVault.ViewModels;
 /// <summary>
 /// Represents one slot in the weekly planner grid — used by the CollectionView.
 /// </summary>
+// Loads the weekly meal plan for all seven days
+// Assigns a saved recipe to a specific day and meal slot
+// Displays Breakfast, Lunch and Dinner slots for each day
+
 public class PlannerSlot
 {
     public string DayName { get; set; } = string.Empty;
