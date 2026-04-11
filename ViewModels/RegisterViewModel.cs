@@ -9,6 +9,10 @@ namespace RecipeVault.ViewModels;
 /// ViewModel for the Register page.
 /// Creates a new user account in the local SQLite database.
 /// </summary>
+// Registers a new user account in the local SQLite database
+// Validates that all fields are filled before registration
+// Navigates back to Login page after successful registration
+
 public partial class RegisterViewModel : ObservableObject
 {
     private readonly DatabaseService _db;
