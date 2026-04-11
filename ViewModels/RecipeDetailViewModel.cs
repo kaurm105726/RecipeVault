@@ -10,6 +10,11 @@ namespace RecipeVault.ViewModels;
 /// Implements IQueryAttributable so it can receive the RecipeId
 /// passed via Shell query parameters (e.g. ?RecipeId=5).
 /// </summary>
+// Handles both adding a new recipe and editing an existing one
+// Saves recipe title, ingredients, steps, category and cooking time
+// Uses a Slider to capture difficulty rating from the user
+// Marks recipe as favourite using a Switch control
+
 public partial class RecipeDetailViewModel : ObservableObject, IQueryAttributable
 {
     private readonly DatabaseService _db;
